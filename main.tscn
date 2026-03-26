@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://he30rtj45mlg"]
+
+[ext_resource type="Texture2D" uid="uid://du2uvex1k6n3f" path="res://walnut.png" id="1_gjyre"]
+
+[node name="Node2D" type="Node2D" unique_id=1269940504]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=401329954]
+position = Vector2(200, 800)
+texture = ExtResource("1_gjyre")

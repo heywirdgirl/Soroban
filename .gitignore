@@ -1,0 +1,28 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+/ios/
+/export/
+/build/
+
+# File dịch thuật và file tạm
+*.translation
+*.icu
+*.zcomp
+*.pck
+*.xccheckout
+*.xcworkspace/
+
+# Mono/C# (Nếu có)
+.mono/
+bin/
+obj/
+*.csproj
+*.sln
+
+
+# Các file nhị phân khi build
+*.pck
+*.exe
+*.so
+*.apk
