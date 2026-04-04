@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="soroban"
-run/main_scene="uid://he30rtj45mlg"
+run/main_scene="uid://carfyc50op2j3"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+GameManager="*uid://0jvpsu7swbi3"
 
 [display]
 

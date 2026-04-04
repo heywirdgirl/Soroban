@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bel2qsiuaqnb"]
+
+[ext_resource type="Script" uid="uid://su1lunwc7ihx" path="res://scripts/Column.gd" id="1_cl3me"]
+[ext_resource type="PackedScene" uid="uid://dsd3r1rcdxumv" path="res://Bead.tscn" id="2_0cd2q"]
+
+[node name="Node2D" type="Node2D" unique_id=2125977709]
+script = ExtResource("1_cl3me")
+
+[node name="UpperBead" parent="." unique_id=1059374168 instance=ExtResource("2_0cd2q")]
+
+[node name="LowerBead0" parent="." unique_id=2036005048 instance=ExtResource("2_0cd2q")]
+
+[node name="LowerBead1" parent="." unique_id=779877287 instance=ExtResource("2_0cd2q")]
+
+[node name="LowerBead2" parent="." unique_id=199198952 instance=ExtResource("2_0cd2q")]
+
+[node name="LowerBead3" parent="." unique_id=660455936 instance=ExtResource("2_0cd2q")]
+
+[node name="Beam" type="ColorRect" parent="." unique_id=399086044]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Rod" type="ColorRect" parent="." unique_id=85115402]
+offset_right = 40.0
+offset_bottom = 40.0

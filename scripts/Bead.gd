@@ -9,6 +9,7 @@
 ##   ├── CollisionShape2D ← CapsuleShape2D
 ##   └── AnimationPlayer  (tuỳ chọn, hoặc dùng Tween)
 
+
 class_name Bead
 extends Area2D
 

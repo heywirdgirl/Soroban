@@ -1,9 +1,10 @@
-## GameManager.gd
+
 ## Singleton / Autoload – Trái tim của toàn bộ game
 ## Đăng ký trong Project → Project Settings → Autoload
 ##   Name: GameManager
 ##   Path: res://scripts/GameManager.gd
-##
+
+
 ## Quản lý: điểm số, âm thanh, chế độ chơi, sinh bài toán
 
 extends Node

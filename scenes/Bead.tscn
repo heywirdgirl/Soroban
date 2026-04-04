@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dsd3r1rcdxumv"]
+
+[ext_resource type="Script" uid="uid://c31p33lq4073l" path="res://scripts/Bead.gd" id="1_pvx8g"]
+[ext_resource type="Texture2D" uid="uid://du2uvex1k6n3f" path="res://walnut.png" id="2_wof37"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yurw5"]
+
+[node name="Area2D" type="Area2D" unique_id=1059374168]
+script = ExtResource("1_pvx8g")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1863622482]
+shape = SubResource("CapsuleShape2D_yurw5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1984995710]
+position = Vector2(-685, -1088)
+texture = ExtResource("2_wof37")

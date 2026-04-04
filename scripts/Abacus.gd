@@ -1,7 +1,7 @@
 ## Abacus.gd
 ## Quản lý toàn bộ bàn tính – một mảng các Column
 ## Node gốc: Node2D
-## Scene: Abacus.tscn
+## Abacus.tscn
 ##
 ## Cách dùng:
 ##   # Chế độ 1 cột (Basic Harvest)

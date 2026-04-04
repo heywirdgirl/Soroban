@@ -1,6 +1,6 @@
 ## MainGame.gd
 ## Controller cho Scene chính: res://scenes/MainGame.tscn
-##
+
 ## Cấu trúc Scene:
 ##   Node2D (MainGame.gd)
 ##   ├── TextureRect          ← background.png

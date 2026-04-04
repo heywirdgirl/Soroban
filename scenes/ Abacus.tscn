@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ba2e1rpcb14n0"]
+
+[ext_resource type="Script" uid="uid://jgsgdodxksbp" path="res://scripts/Abacus.gd" id="1_xlmy4"]
+
+[node name="Node2D" type="Node2D" unique_id=387880165]
+script = ExtResource("1_xlmy4")

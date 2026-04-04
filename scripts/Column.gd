@@ -2,7 +2,8 @@
 ## Quản lý một cột Soroban: 1 hạt trên (giá trị 5) + 4 hạt dưới (giá trị 1)
 ## Node gốc: Node2D
 ## Scene: Column.tscn
-##
+
+
 ## Cấu trúc Scene:
 ##   Node2D (Column.gd)
 ##   ├── UpperBead      ← instance của Bead.tscn (is_upper=true)
