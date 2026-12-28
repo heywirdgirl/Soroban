@@ -1,25 +1,49 @@
 [gd_scene format=3 uid="uid://bel2qsiuaqnb"]
 
 [ext_resource type="Script" uid="uid://su1lunwc7ihx" path="res://scripts/Column.gd" id="1_cl3me"]
-[ext_resource type="PackedScene" uid="uid://dsd3r1rcdxumv" path="res://Bead.tscn" id="2_0cd2q"]
+[ext_resource type="PackedScene" uid="uid://dsd3r1rcdxumv" path="res://scenes/Bead.tscn" id="2_0cd2q"]
 
-[node name="Node2D" type="Node2D" unique_id=2125977709]
+[sub_resource type="StyleBoxFlat" id="Style_col"]
+bg_color = Color(1, 0.97, 0.9, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.2, 0.15, 0.4, 1)
+
+[node name="Column" type="Node2D" unique_id=1932117902]
 script = ExtResource("1_cl3me")
 
-[node name="UpperBead" parent="." unique_id=1059374168 instance=ExtResource("2_0cd2q")]
+[node name="Frame" type="Panel" parent="." unique_id=1707939637]
+offset_left = -100.0
+offset_top = -200.0
+offset_right = 100.0
+offset_bottom = 470.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_col")
 
-[node name="LowerBead0" parent="." unique_id=2036005048 instance=ExtResource("2_0cd2q")]
+[node name="Rod" type="ColorRect" parent="." unique_id=1545699848]
+offset_left = -4.0
+offset_top = -196.0
+offset_right = 4.0
+offset_bottom = 466.0
+mouse_filter = 2
+color = Color(0.6, 0.55, 0.5, 1)
 
-[node name="LowerBead1" parent="." unique_id=779877287 instance=ExtResource("2_0cd2q")]
+[node name="Beam" type="ColorRect" parent="." unique_id=225960434]
+offset_left = -100.0
+offset_top = -8.0
+offset_right = 100.0
+offset_bottom = 8.0
+mouse_filter = 2
+color = Color(0.2, 0.15, 0.4, 1)
 
-[node name="LowerBead2" parent="." unique_id=199198952 instance=ExtResource("2_0cd2q")]
+[node name="UpperBead" parent="." unique_id=1520664709 instance=ExtResource("2_0cd2q")]
 
-[node name="LowerBead3" parent="." unique_id=660455936 instance=ExtResource("2_0cd2q")]
+[node name="LowerBead0" parent="." unique_id=1493248855 instance=ExtResource("2_0cd2q")]
 
-[node name="Beam" type="ColorRect" parent="." unique_id=399086044]
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="LowerBead1" parent="." unique_id=928770735 instance=ExtResource("2_0cd2q")]
 
-[node name="Rod" type="ColorRect" parent="." unique_id=85115402]
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="LowerBead2" parent="." unique_id=378161404 instance=ExtResource("2_0cd2q")]
+
+[node name="LowerBead3" parent="." unique_id=1314909079 instance=ExtResource("2_0cd2q")]

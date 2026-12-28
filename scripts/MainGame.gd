@@ -1,149 +1,64 @@
-## MainGame.gd
-## Controller cho Scene chính: res://scenes/MainGame.tscn
-
-## Cấu trúc Scene:
-##   Node2D (MainGame.gd)
-##   ├── TextureRect          ← background.png
-##   ├── Abacus               ← Abacus.tscn
-##   ├── UI (CanvasLayer)
-##   │   ├── NinePatchRect    ← Khung bài toán
-##   │   │   └── Label        ← Hiển thị phép tính
-##   │   ├── NinePatchRect    ← Khung Sóc
-##   │   │   ├── TextureRect  ← squirrel_idle.png / squirrel_happy.png
-##   │   │   └── Label        ← Lời thoại Sóc
-##   │   ├── NinePatchRect    ← Khung điểm
-##   │   │   └── Label        ← Score display
-##   │   ├── Button           ← Nút "Kiểm Tra"
-##   │   └── Button           ← Nút "Câu Tiếp"
-
 extends Node2D
 
-# ── Node refs ────────────────────────────────────────────────────────
-@onready var abacus:        Abacus      = $Abacus
-@onready var lbl_problem:   Label       = $UI/ProblemFrame/LblProblem
-@onready var lbl_feedback:  Label       = $UI/SquirrelFrame/LblFeedback
-@onready var lbl_score:     Label       = $UI/ScoreFrame/LblScore
-@onready var tex_squirrel:  TextureRect = $UI/SquirrelFrame/TexSquirrel
-@onready var btn_check:     Button      = $UI/BtnCheck
-@onready var btn_next:      Button      = $UI/BtnNext
+const MODE_NAMES: Array[String] = ["Seed · 0–9", "Sprout · 0–99", "Tree · 0–999"]
 
-# Texture assets (gán trong Inspector hoặc load)
-@export var tex_squirrel_idle:  Texture2D
-@export var tex_squirrel_happy: Texture2D
-@export var tex_squirrel_sad:   Texture2D
+@onready var abacus: Abacus = $Abacus
+@onready var lbl_problem: Label = $UI/PromptStage/LblProblem
+@onready var lbl_feedback: Label = $UI/PromptStage/LblFeedback
+@onready var readout: Panel = $UI/Readout
+@onready var lbl_readout: Label = $UI/Readout/LblReadout
+@onready var btn_action: Button = $UI/BtnAction
+@onready var btn_mode: Button = $UI/BtnMode
+@onready var mode_menu: VBoxContainer = $UI/ModeMenu
 
-# ── State ────────────────────────────────────────────────────────────
-var _waiting_for_next: bool = false   ## Đang chờ người chơi sang câu tiếp?
+var _waiting_for_next: bool = false
 
-
-# ─────────────────────────────────────────────────────────────────────
 func _ready() -> void:
-	# Đăng ký Abacus với GameManager (Autoload)
-	GameManager.register_abacus(abacus)
-
-	# Kết nối signals từ GameManager
+	abacus.total_changed.connect(_on_total_changed)
 	GameManager.problem_generated.connect(_on_problem_generated)
 	GameManager.answer_checked.connect(_on_answer_checked)
-	GameManager.score_changed.connect(_on_score_changed)
+	btn_action.pressed.connect(_on_btn_pressed)
+	btn_mode.pressed.connect(_on_btn_mode_pressed)
+	for i in mode_menu.get_child_count():
+		var item: Button = mode_menu.get_child(i)
+		item.text = MODE_NAMES[i]
+		item.pressed.connect(_select_mode.bind(i))
+	GameManager.register_abacus(abacus)
+	_update_mode_ui()
 
-	# Kết nối nút bấm
-	btn_check.pressed.connect(_on_btn_check_pressed)
-	btn_next.pressed.connect(_on_btn_next_pressed)
+func _on_btn_mode_pressed() -> void:
+	mode_menu.visible = not mode_menu.visible
 
-	# Trạng thái ban đầu
-	btn_next.hide()
-	_set_squirrel_idle()
+func _select_mode(mode: int) -> void:
+	mode_menu.hide()
+	if mode == GameManager.current_mode:
+		return
+	GameManager.start_mode(mode)
+	_update_mode_ui()
 
+func _update_mode_ui() -> void:
+	btn_mode.text = MODE_NAMES[GameManager.current_mode] + "  ▼"
+	# Readout luôn nằm trên cột ngoài cùng bên phải
+	readout.position.x = 180.0 + 100.0 * GameManager.get_columns()
 
-# ─────────────────────────────────────────────────────────────────────
-## Callback: GameManager đã sinh bài toán mới
+func _on_total_changed(total: int) -> void:
+	lbl_readout.text = str(total)
+
 func _on_problem_generated(problem: Dictionary) -> void:
 	_waiting_for_next = false
-	lbl_problem.text  = problem["expression"]
-	lbl_feedback.text = "🌰 Gẩy hạt đi nào!"
-	btn_check.show()
-	btn_next.hide()
-	_set_squirrel_idle()
+	lbl_problem.text = problem["expression"]
+	lbl_feedback.text = "Gẩy hạt đi nào!"
+	lbl_readout.text = "0"
+	btn_action.text = "Kiểm tra"
 
-
-# ─────────────────────────────────────────────────────────────────────
-## Callback: GameManager đã kiểm tra xong đáp án
-func _on_answer_checked(is_correct: bool, correct: int, user: int) -> void:
+func _on_answer_checked(is_correct: bool, correct: int, _user: int) -> void:
 	_waiting_for_next = true
-	btn_check.hide()
-	btn_next.show()
+	btn_action.text = "Câu tiếp"
+	lbl_feedback.text = "Tuyệt vời!" if is_correct else "Sai rồi, đáp án là %d" % correct
 
-	if is_correct:
-		lbl_feedback.text = "🎉 Tuyệt vời! %d = %d ✅" % [correct, user]
-		_set_squirrel_happy()
-		_spawn_particles()   ## Hiệu ứng confetti (CPUParticles2D)
+func _on_btn_pressed() -> void:
+	mode_menu.hide()
+	if _waiting_for_next:
+		GameManager.generate_problem()
 	else:
-		lbl_feedback.text = "❌ Sai rồi! Đáp án là %d, bạn chọn %d" % [correct, user]
-		_set_squirrel_sad()
-		_shake_panel()        ## Hiệu ứng rung khung
-
-
-# ─────────────────────────────────────────────────────────────────────
-## Callback: điểm thay đổi
-func _on_score_changed(new_score: int, new_wrong: int) -> void:
-	lbl_score.text = "✅ %d  ❌ %d" % [new_score, new_wrong]
-
-
-# ─────────────────────────────────────────────────────────────────────
-## Nút Kiểm Tra
-func _on_btn_check_pressed() -> void:
-	if not _waiting_for_next:
 		GameManager.check_answer()
-
-
-# ─────────────────────────────────────────────────────────────────────
-## Nút Câu Tiếp
-func _on_btn_next_pressed() -> void:
-	GameManager.generate_problem()
-
-
-# ─────────────────────────────────────────────────────────────────────
-## Đặt texture Sóc
-func _set_squirrel_idle() -> void:
-	if tex_squirrel_idle:
-		tex_squirrel.texture = tex_squirrel_idle
-	_animate_squirrel(Vector2(1.0, 1.0))
-
-func _set_squirrel_happy() -> void:
-	if tex_squirrel_happy:
-		tex_squirrel.texture = tex_squirrel_happy
-	_animate_squirrel(Vector2(1.15, 1.15))
-
-func _set_squirrel_sad() -> void:
-	if tex_squirrel_sad:
-		tex_squirrel.texture = tex_squirrel_sad
-	_animate_squirrel(Vector2(0.9, 0.9))
-
-func _animate_squirrel(target_scale: Vector2) -> void:
-	var tween: Tween = create_tween()
-	tween.set_ease(Tween.EASE_OUT)
-	tween.set_trans(Tween.TRANS_BACK)
-	tween.tween_property(tex_squirrel, "scale", target_scale, 0.25)
-
-
-# ─────────────────────────────────────────────────────────────────────
-## Hiệu ứng rung panel khi sai (dùng Tween)
-func _shake_panel() -> void:
-	var panel     = $UI/ProblemFrame
-	var orig_pos: Vector2 = panel.position
-	var tween:    Tween   = create_tween()
-
-	tween.tween_property(panel, "position", orig_pos + Vector2(10, 0), 0.05)
-	tween.tween_property(panel, "position", orig_pos - Vector2(10, 0), 0.05)
-	tween.tween_property(panel, "position", orig_pos + Vector2(6, 0),  0.04)
-	tween.tween_property(panel, "position", orig_pos - Vector2(6, 0),  0.04)
-	tween.tween_property(panel, "position", orig_pos,                  0.04)
-
-
-# ─────────────────────────────────────────────────────────────────────
-## Kích hoạt CPUParticles2D khi trả lời đúng
-func _spawn_particles() -> void:
-	var particles: CPUParticles2D = $UI/CorrectParticles
-	if particles:
-		particles.restart()
-		particles.emitting = true

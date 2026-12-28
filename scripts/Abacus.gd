@@ -20,7 +20,7 @@ signal total_changed(new_total: int)
 const COLUMN_SCENE: PackedScene = preload("res://scenes/Column.tscn")
 
 # ── Config ───────────────────────────────────────────────────────────
-@export var column_spacing: float = 70.0   ## Khoảng cách giữa các cột (pixel)
+@export var column_spacing: float = 200.0   ## Khoảng cách giữa các cột (pixel)
 
 # ── State ────────────────────────────────────────────────────────────
 var columns: Array[Column] = []   ## Danh sách tất cả cột
